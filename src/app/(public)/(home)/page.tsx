@@ -22,7 +22,7 @@ const Page = () => {
       <DonorSection />
       <RequesterSection />
       <EmergencyServiceSection />
-      
+
       <FaqSection />
 
       <CalToAction />

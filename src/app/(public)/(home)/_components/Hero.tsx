@@ -1,54 +1,45 @@
-"use client";
-
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
+"use client"
+import React from "react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HeartPulse, UserGroup } from "lucide-react";
 import Link from "next/link";
+import DriftWall, { DriftWallItem } from "@/components/DraftWall";
 
-const heroVideo1WebM = "/hero_video_1.webm";
-const heroVideo2WebM = "/hero_video_2.webm";
-const heroVideo3WebM = "/hero_video_3.webm";
-
-const slides = [
+const driftItems: DriftWallItem[] = [
   {
-    id: 1,
-    videoSrcWebm: heroVideo1WebM,
-    poster: "/postar1.webp",
-    alt: "Sick women on the hospital bed receving blood.",
+    image: "/postar1.webp",
+    title: "Sick women on the hospital bed receving blood.",
   },
   {
-    id: 2,
-    videoSrcWebm: heroVideo2WebM,
-    poster: "/postar2.webp",
-    alt: "Paramedical team helping a patient",
+    image: "/postar2.webp",
+    title: "Paramedical team helping a patient",
   },
   {
-    id: 3,
-    videoSrcWebm: heroVideo3WebM,
-    poster: "/postar3.webp",
-    alt: "Man and woman walking in the park",
+    image: "/postar3.webp",
+    title: "Man and woman walking in the park",
+  },
+  {
+    image: "/postar4.webp",
+    title: "Hospital Emergency",
+  },
+  {
+    image: "/postar5.webp",
+    title: "Emergency Service",
+  },
+  {
+    image: "/postar6.webp",
+    title: "Emergency Service 2",
+  },
+  {
+    image: "/postar7.webp",
+    title: "Emergency Service 3",
+  },
+  {
+    image: "/postar8.webp",
+    title: "Emergency Service 4",
   },
 ];
-
-const waveEase: [number, number, number, number] = [0.76, 0, 0.24, 1];
-
-const slideVariants: Variants = {
-  initial: {
-    clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)",
-    scale: 1.05,
-  },
-  animate: {
-    clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-    scale: 1,
-    transition: { duration: 1.2, ease: waveEase },
-  },
-  exit: {
-    clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
-    scale: 0.95,
-    transition: { duration: 0.8, ease: waveEase },
-  },
-};
 
 const stats = [
   {
@@ -68,98 +59,43 @@ const stats = [
   },
 ];
 
-const VideoSlide = ({
-  srcWebm,
-  poster,
-  isActive,
-  alt,
-}: {
-  srcWebm: string;
-  poster: string;
-  isActive: boolean;
-  alt: string;
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (!videoRef.current) return;
-    if (isActive) {
-      videoRef.current
-        .play()
-        .catch((error) => console.warn("Autoplay prevented:", error));
-    } else {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  }, [isActive]);
-
-  return (
-    <video
-      ref={videoRef}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      className="w-full h-full object-cover object-center"
-      aria-label={alt}
-    >
-      <source src={srcWebm} type="video/webm" />
-    </video>
-  );
-};
-
 export default function HeroSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, 7000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    // FIX: Use 100dvh for mobile browser compatibility
     <section className="relative w-full h-dvh min-h-150 overflow-hidden bg-black text-white">
-      {/* Background Carousel */}
-      <div className="absolute inset-0 z-0 perspective-[1000px]">
-        <AnimatePresence mode="popLayout">
-          <motion.div
-            key={currentIndex}
-            variants={slideVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            className="absolute inset-0 w-full h-full origin-right will-change-[transform,clip-path]"
-            style={{ transformOrigin: "right center" }}
-          >
-            <VideoSlide
-              srcWebm={slides[currentIndex].videoSrcWebm}
-              poster={slides[currentIndex].poster}
-              isActive={true}
-              alt={slides[currentIndex].alt}
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Dark Overlay - Fixed bg-gradient typo */}
-        <div className="absolute inset-0 z-20 bg-linear-to-r from-black/50 via-black/30 to-black/50 pointer-events-none" />
+      {/* DriftWall Background */}
+      <div className="absolute inset-0 z-0">
+        <DriftWall
+          items={driftItems}
+          columns={4}
+          tileWidth={280}
+          tileHeight={132}
+          gap={20}
+          tilt={16}
+          turn={-14}
+          perspective={1280}
+          depth={200}
+          speed={32}
+          direction="up"
+          variance={0.45}
+          parallax={1}
+          lift={0}
+          fade={0.6}
+          dim={0.55}
+          overlayColor="#060010"
+          radius={14}
+          roll={0}
+          pauseOnHover={false}
+          grayscale={false}
+        />
       </div>
+
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 z-20 bg-linear-to-r from-black/50 via-black/30 to-black/50 pointer-events-none" />
 
       {/* Main Content Area */}
       <div className="relative z-30 flex flex-col justify-center items-start h-full container-main pointer-events-none">
-        {/* Text Block - Adjusted margins and text sizes for mobile */}
+        {/* Text Block */}
         <div className="max-w-2xl">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="inline-block px-3 py-1 md:px-4 md:py-1.5 bg-white/20 backdrop-blur-lg rounded-full text-xs md:text-sm font-medium tracking-wide mb-4 md:mb-6 font-graphik"
-          >
-            Life Share
-          </motion.span>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -182,15 +118,11 @@ export default function HeroSection() {
           <div className="flex flex-col md:flex-row gap-4 md:gap-6 pointer-events-auto">
             <Button size={"lg"} className="btn-main bg-[#B15A36]">
               <UserGroup />
-              <Link href={"/donors"}>
-                Find donors
-              </Link>
+              <Link href={"/donors"}>Find donors</Link>
             </Button>
             <Button variant={"secondary"} className="btn-sec">
               <HeartPulse />
-              <Link href={"/blood-requesters"}>
-                Request blood
-              </Link>
+              <Link href={"/blood-requesters"}>Request blood</Link>
             </Button>
           </div>
         </div>

@@ -32,7 +32,7 @@ import { useRouter } from "next/navigation";
 const getInitial = (name?: string | null) =>
   name?.trim()?.charAt(0).toUpperCase() || "?";
 
-// Helper 
+// Helper
 function Avatar({ user, size = 32 }: { user: MeUser; size?: number }) {
   return (
     <span

@@ -78,7 +78,7 @@ const RequesterSection = () => {
 
       <div className="my-6 flex items-center justify-center">
         <Button asChild className="btn-main bg-[#B15A36]">
-          <Link href={"/all-requesters"}>
+          <Link href={"/blood-requesters"}>
             All Requesters <UserPlus />
           </Link>
         </Button>
