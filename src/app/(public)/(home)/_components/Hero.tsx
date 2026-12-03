@@ -32,6 +32,10 @@ const driftItems: DriftWallItem[] = [
     title: "Emergency Service 2",
   },
   {
+    image: "/postar7.webp",
+    title: "Emergency Service 3",
+  },
+  {
     image: "/postar8.webp",
     title: "Emergency Service 4",
   },
@@ -42,10 +46,6 @@ const driftItems: DriftWallItem[] = [
   {
     image: "/poster10.webp",
     title: "Emergency Service 6",
-  },
-  {
-    image: "/postar11.webp",
-    title: "Emergency Service 7",
   },
   {
     image: "/poster12.webp",
