@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HeartPulse, UserGroup } from "lucide-react";
 import Link from "next/link";
-import DriftWall, { DriftWallItem } from "@/components/DraftWall";
+import DriftWall, { type DriftWallItem } from "@/components/DraftWall";
 
 const driftItems: DriftWallItem[] = [
   {
@@ -32,12 +32,28 @@ const driftItems: DriftWallItem[] = [
     title: "Emergency Service 2",
   },
   {
-    image: "/postar7.webp",
-    title: "Emergency Service 3",
-  },
-  {
     image: "/postar8.webp",
     title: "Emergency Service 4",
+  },
+  {
+    image: "/postar9.webp",
+    title: "Emergency Service 5",
+  },
+  {
+    image: "/poster10.webp",
+    title: "Emergency Service 6",
+  },
+  {
+    image: "/postar11.webp",
+    title: "Emergency Service 7",
+  },
+  {
+    image: "/poster12.webp",
+    title: "Emergency Service 8",
+  },
+  {
+    image: "/poster13.webp",
+    title: "Emergency Service 9",
   },
 ];
 
@@ -61,18 +77,19 @@ const stats = [
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-dvh min-h-150 overflow-hidden bg-black text-white">
+    <section className="relative w-full h-dvh min-h-screen overflow-hidden bg-black text-white">
       {/* DriftWall Background */}
       <div className="absolute inset-0 z-0">
         <DriftWall
+          className="w-full"
           items={driftItems}
-          columns={4}
-          tileWidth={280}
-          tileHeight={132}
-          gap={20}
+          columns={6}
+          tileWidth={300}
+          tileHeight={140}
+          gap={30}
           tilt={16}
           turn={-14}
-          perspective={1280}
+          perspective={1200}
           depth={200}
           speed={32}
           direction="up"
@@ -90,7 +107,7 @@ export default function HeroSection() {
       </div>
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 z-20 bg-linear-to-r from-black/50 via-black/30 to-black/50 pointer-events-none" />
+      <div className="absolute inset-0 z-20 bg-linear-to-r from-black/30 via-lack/20 to-black/30 pointer-events-none" />
 
       {/* Main Content Area */}
       <div className="relative z-30 flex flex-col justify-center items-start h-full container-main pointer-events-none">

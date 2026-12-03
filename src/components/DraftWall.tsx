@@ -1,7 +1,8 @@
+/** biome-ignore-all lint/a11y/useSemanticElements: <explanation> */
 "use client";
 
 import {
-  CSSProperties,
+  type CSSProperties,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -9,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Image from 'next/image'
 
 export interface DriftWallItem {
   image: string;
@@ -351,7 +353,7 @@ const DriftWall = ({
   const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
     const inner = (
       <span className={innerClass}>
-        <img
+        <Image
           src={item.image}
           alt={item.title ?? ""}
           loading="lazy"
