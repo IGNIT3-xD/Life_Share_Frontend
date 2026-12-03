@@ -107,7 +107,7 @@ export default function HeroSection() {
       </div>
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 z-20 bg-linear-to-r from-black/30 via-lack/20 to-black/30 pointer-events-none" />
+      <div className="absolute inset-0 z-20 bg-linear-to-r from-black/25 via-lack/15 to-black/25 md:from-black/40 md:via-lack/30 md:to-black/40 pointer-events-none" />
 
       {/* Main Content Area */}
       <div className="relative z-30 flex flex-col justify-center items-start h-full container-main pointer-events-none">
